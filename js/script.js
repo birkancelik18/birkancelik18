@@ -156,9 +156,9 @@ function renderDimensions() {
     const grid = document.getElementById('dimensionsGrid');
     if (!grid || !dimensionsData) return;
     grid.innerHTML = Object.values(dimensionsData).map(dimension => `
-        <a href="#dimension/${dimension.id}" class="dimension-card" data-dimension="${dimension.id}" aria-label="Explore ${dimension.subtitle}">
+        <a href="#dimension/${dimension.id}" class="dimension-card" data-dimension="${dimension.id}" aria-label="Explore ${dimension.title}">
             <div class="dimension-card-content">
-                <h3 class="dimension-title">${dimension.subtitle}</h3>
+                <h3 class="dimension-title">${dimension.title}</h3>
                 <p class="dimension-summary">${dimension.summary || dimension.pageContent.highlights[0]}</p>
             </div>
             <span class="dimension-arrow" aria-hidden="true">↗</span>
@@ -177,7 +177,12 @@ function renderProjects() {
     const track = document.getElementById('projectsGrid');
     if (!track || !projectsData) return;
     const year = project => Math.max(0, ...(String(project.date).match(/\d{4}/g) || []).map(Number));
-    const priority = project => project.featured ?? Number.MAX_SAFE_INTEGER;
+    // Keep homepage placement separate from the original project records.
+    const featuredIds = [12, 13];
+    const priority = project => {
+        const index = featuredIds.indexOf(project.id);
+        return index === -1 ? featuredIds.length : index;
+    };
     const sortedProjects = [...projectsData].sort((a, b) => priority(a) - priority(b) || year(b) - year(a));
     track.innerHTML = sortedProjects.map(project => {
         const title = project.cardTitle || project.title;
@@ -186,7 +191,7 @@ function renderProjects() {
             <article class="project-card" data-dimensions="${project.dimensions.join(',')}" data-project-id="${project.id}">
                 <a href="#project/${project.id}" class="project-card-link" data-project-id="${project.id}" aria-labelledby="project-title-${project.id}">
                     <div class="project-card-media">
-                        <img src="${project.thumbnail || project.image}" alt="" class="project-image" width="960" height="600" loading="${project.featured ? 'eager' : 'lazy'}" decoding="async" onerror="this.hidden=true">
+                        <img src="${project.image}" alt="" class="project-image" width="960" height="600" loading="${featuredIds.includes(project.id) ? 'eager' : 'lazy'}" decoding="async" onerror="this.hidden=true">
                     </div>
                     <div class="project-card-content">
                         <div class="project-card-meta"><span class="project-card-date">${project.date}</span></div>
@@ -460,7 +465,7 @@ function estimateReadingTime(text) {
 
 function getProjectFullText(project) {
     const parts = [
-        project.cardSummary || project.description,
+        project.description,
         project.details?.overview,
         project.details?.problem,
         project.details?.solution,
@@ -599,10 +604,10 @@ function navigateToDimension(dimensionId, updateHistory = true) {
             </div>
             <div class="dimension-project-content">
                 <div class="dimension-project-header">
-                    <h3 class="dimension-project-title">${project.cardTitle || project.title}</h3>
+                    <h3 class="dimension-project-title">${project.title}</h3>
                     ${project.details ? '<span class="project-details-badge">View project ↗</span>' : ''}
                 </div>
-                <p class="dimension-project-description">${project.cardSummary || project.description}</p>
+                <p class="dimension-project-description">${project.description}</p>
                 <div class="dimension-project-footer">
                     <div class="dimension-project-tech">
                         ${project.techStack.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
@@ -623,7 +628,8 @@ function navigateToDimension(dimensionId, updateHistory = true) {
             </div>
             <div class="dimension-page-header">
                 <div class="dimension-page-title-section">
-                    <h1 class="dimension-page-title">${dimension.subtitle}</h1>
+                    <h1 class="dimension-page-title">${dimension.title}</h1>
+                    <p class="dimension-page-subtitle">${dimension.subtitle}</p>
                     <p class="dimension-page-subtitle">${dimension.pageContent.overview}</p>
                 </div>
             </div>
@@ -715,7 +721,7 @@ function navigateToProject(projectId, updateHistory = true) {
 
     const linksHTML = Object.values(project.links || {}).some(Boolean) ? `
         <div class="project-detail-links">
-            ${project.links.live ? `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-detail-link">${project.links.liveLabel || 'Open demo'} ↗</a>` : ''}
+            ${project.links.live ? `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-detail-link">Live Demo ↗</a>` : ''}
             ${project.links.github ? `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="project-detail-link">${project.links.github === contactData.socialLinks.github ? 'GitHub profile' : 'Source code'} ↗</a>` : ''}
             ${project.links.pdf ? `<a href="${project.links.pdf}" target="_blank" rel="noopener noreferrer" class="project-detail-link">${project.links.pdfLabel || 'View PDF'}</a>` : ''}
         </div>
@@ -799,11 +805,11 @@ function navigateToProject(projectId, updateHistory = true) {
                 <span class="breadcrumb-current">${project.cardTitle || project.title}</span>
             </div>
             
+            <h1 class="project-detail-title">${project.title}</h1>
             <div class="project-detail-hero">
                 <div class="project-detail-header">
                     <div class="project-detail-title-section">
-                        <h1 class="project-detail-title">${project.cardTitle || project.title}</h1>
-                        <p class="project-detail-description">${project.cardSummary || project.description}</p>
+                        <p class="project-detail-description">${project.description}</p>
                         <div class="project-detail-meta">
                             <span class="project-detail-date">${project.date}</span>
                             <span class="project-reading-time">${readingMinutes} min read</span>
@@ -829,8 +835,7 @@ function navigateToProject(projectId, updateHistory = true) {
                         ${project.details.teamPhoto ? `
                             <div class="project-team-photo">
                                 <img src="${project.details.teamPhoto}" alt="${project.title} Team" loading="lazy" decoding="async" onerror="this.style.display='none'">
-                                <p>${project.details.team || `${project.cardTitle || project.title} team`}</p>
-                                ${project.details.advisors ? `<p>Advisors · ${project.details.advisors}</p>` : ''}
+                                <p>The ${project.title} team</p>
                             </div>
                         ` : ''}
                     </div>
@@ -962,7 +967,7 @@ function navigateToSubpage(projectId, subpageId, updateHistory = true) {
     const leadParagraph = contentParagraphs[0] || '';
     const bodyParagraphs = contentParagraphs.slice(1);
 
-    const featuredImageSrc = subpage.image;
+    const featuredImageSrc = subpage.image || project.image;
     const featuredImageHTML = featuredImageSrc ? `
         <div class="subpage-featured-image">
             <img src="${featuredImageSrc}" alt="${subpage.title}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">

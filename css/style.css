@@ -600,6 +600,7 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 /* ============================================
    PROJECT CASE STUDIES
    ============================================ */
+.project-detail-title { max-width: 36ch; margin-bottom: 1.75rem; }
 .project-detail-hero { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 2.5rem; margin-bottom: 2.5rem; }
 @media (max-width: 800px) { .project-detail-hero { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
 .project-detail-title-section { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
@@ -617,6 +618,7 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
 .project-detail-content { min-width: 0; max-width: 760px; }
 .project-detail-section { padding-block: 2rem; border-top: 1px solid var(--border-color); scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
 .project-detail-section h2, .project-detail-section h3 { margin-bottom: 1.25rem; }
+.project-detail-section > p { white-space: pre-line; }
 .project-detail-section p, .step-content p, .result-card-text { color: var(--text-light); font-size: 1rem; line-height: 1.85; }
 .project-detail-section p + p { margin-top: 1.25rem; }
 .project-toc { position: sticky; top: calc(var(--nav-height) + 1.5rem); padding-top: 1.5rem; }
