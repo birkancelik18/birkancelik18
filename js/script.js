@@ -7,10 +7,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize all functionality
     initTheme();
     initNavigation();
-    initSectionFocus();
     initDynamicContent();
-    initScrollAnimations();
-    // initContactForm() is now called from renderContact()
+    initScrollSpy();
     initRouting();
     setCurrentYear();
 });
@@ -22,7 +20,6 @@ function initTheme() {
     const root = document.documentElement;
     const button = document.getElementById('themeToggle');
     if (!button) return;
-    const label = button.querySelector('[data-theme-label]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const applyTheme = theme => {
         root.dataset.theme = theme;
@@ -30,7 +27,6 @@ function initTheme() {
         const action = `Switch to ${nextTheme} theme`;
         button.setAttribute('aria-label', action);
         button.title = action;
-        if (label) label.textContent = nextTheme === 'light' ? 'Light' : 'Dark';
         themeColor?.setAttribute('content', theme === 'light' ? '#F8F7F4' : '#0F0E0D');
     };
     applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
@@ -40,7 +36,7 @@ function initTheme() {
         try { window.localStorage.setItem('portfolio-theme', theme); } catch (_) {}
     });
     window.addEventListener('storage', event => {
-        if (event.key === 'portfolio-theme') applyTheme(event.newValue === 'light' ? 'light' : 'dark');
+        if (event.key === 'portfolio-theme') applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
     });
 }
 
@@ -109,23 +105,8 @@ function initNavigation() {
 // ============================================
 // HOME SECTION SCROLLING
 // ============================================
-function initSectionFocus() {
-    const updateEditingState = () => {
-        const active = document.activeElement;
-        const editing = active?.matches('input, textarea, select, [contenteditable="true"]') && active.closest('.contact-form');
-        document.documentElement.classList.toggle('editing-contact', Boolean(editing));
-    };
-    document.addEventListener('focusin', updateEditingState);
-    document.addEventListener('focusout', () => requestAnimationFrame(updateEditingState));
-}
-
-function setHomeView(isHome) {
-    document.documentElement.classList.toggle('home-view', isHome);
-    if (!isHome) document.documentElement.classList.remove('editing-contact');
-}
-
 function scrollToHomeSection(section, behavior = motionBehavior()) {
-    window.scrollTo({ top: Math.max(0, section.getBoundingClientRect().top + window.scrollY), behavior });
+    section.scrollIntoView({ block: 'start', behavior });
 }
 
 // ============================================
@@ -136,7 +117,6 @@ function initDynamicContent() {
     renderAbout();
     renderDimensions();
     renderProjects();
-    initProjectCarousel();
     initProjectFiltering();
     renderExperience();
     renderContact();
@@ -147,18 +127,27 @@ function renderAbout() {
     if (!aboutContent || !aboutData) return;
     aboutContent.innerHTML = `
         <div class="about-text">
-            <p class="hero-eyebrow">Engineering · Research · Human experience</p>
             <h1 class="about-name">${aboutData.name}</h1>
-            <p class="about-tagline">${aboutData.tagline}</p>
             <p class="about-bio">${aboutData.bio}</p>
+            <p class="about-interests">${aboutData.interests}</p>
             <div class="about-actions">
-                <a class="about-action-primary" href="#projects" data-scroll-target>Explore my work <span aria-hidden="true">↗</span></a>
-                <a class="about-action-secondary" href="#contact" data-scroll-target>Get in touch <span aria-hidden="true">→</span></a>
+                <button type="button" id="emailMe" aria-haspopup="dialog" aria-controls="emailOptions">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                    Email me
+                </button>
+                ${contactData.socialLinks.github ? `<a href="${contactData.socialLinks.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ''}
             </div>
         </div>
         <figure class="about-image-container">
-            <img src="${aboutData.profileImage}" alt="Birkan with Furhat, a social robot" class="about-image" width="512" height="512" loading="eager" decoding="async" fetchpriority="high">
-            <figcaption>Exploring the human side of technology.</figcaption>
+            <img src="${aboutData.profileImage}" alt="Birkan with Furhat, a social robot" class="about-image" width="512" height="512" fetchpriority="high">
+            <figcaption class="portrait-note" aria-hidden="true">
+                <svg viewBox="0 0 128 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <g stroke-width="2.5" transform="rotate(-8 44 24)">
+                        <path d="M17 7 9 30M10 10Q18 7 29 7M10 20l13-3M28 17c-8 22 4 9 9 0-5 15-1 13 4 8M44 17l-2 12q5-14 11-12M55 29l8-24-6 19c13-16 5 5 10 5M80 20c-5-8-15 9-9 9 3 0 7-6 9-11-3 13-1 13 5 7M94 9c-10 26-4 23 3 17M84 18l16-3"/>
+                    </g>
+                    <path stroke-width="2" d="M57 42c8 27 35 33 65 21m-13-5 14 4-10 11"/>
+                </svg>
+            </figcaption>
         </figure>
     `;
 }
@@ -166,12 +155,10 @@ function renderAbout() {
 function renderDimensions() {
     const grid = document.getElementById('dimensionsGrid');
     if (!grid || !dimensionsData) return;
-    grid.innerHTML = Object.values(dimensionsData).map((dimension, index) => `
+    grid.innerHTML = Object.values(dimensionsData).map(dimension => `
         <a href="#dimension/${dimension.id}" class="dimension-card" data-dimension="${dimension.id}" aria-label="Explore ${dimension.title}">
-            <span class="dimension-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
             <div class="dimension-card-content">
                 <h3 class="dimension-title">${dimension.title}</h3>
-                <p class="dimension-subtitle">${dimension.subtitle}</p>
                 <p class="dimension-summary">${dimension.summary || dimension.pageContent.highlights[0]}</p>
             </div>
             <span class="dimension-arrow" aria-hidden="true">↗</span>
@@ -189,27 +176,27 @@ function renderDimensions() {
 function renderProjects() {
     const track = document.getElementById('projectsGrid');
     if (!track || !projectsData) return;
-    // Cross-listed projects appear once, in their highest-priority category.
-    const categoryPriority = { biomedical: 0, hci: 1, startup: 2 };
-    const categoryRank = project => Math.min(3, ...project.dimensions.map(id => categoryPriority[id] ?? 3));
-    // Date ranges use their latest year; equal dates keep their existing order.
-    const latestYear = project => Math.max(0, ...(String(project.date || '').match(/\b(?:19|20)\d{2}\b/g) || []).map(Number));
-    const sortedProjects = [...projectsData].sort((a, b) => categoryRank(a) - categoryRank(b) || latestYear(b) - latestYear(a));
-    track.innerHTML = sortedProjects.map((project, index) => {
+    const year = project => Math.max(0, ...(String(project.date).match(/\d{4}/g) || []).map(Number));
+    // Keep homepage placement separate from the original project records.
+    const featuredIds = [12, 13];
+    const priority = project => {
+        const index = featuredIds.indexOf(project.id);
+        return index === -1 ? featuredIds.length : index;
+    };
+    const sortedProjects = [...projectsData].sort((a, b) => priority(a) - priority(b) || year(b) - year(a));
+    track.innerHTML = sortedProjects.map(project => {
         const title = project.cardTitle || project.title;
         const summary = project.cardSummary || project.description;
-        const categories = [...project.dimensions].sort((a, b) => (categoryPriority[a] ?? 3) - (categoryPriority[b] ?? 3)).map(id => dimensionsData[id]?.title || id).join(' / ');
         return `
-            <article class="project-card" data-dimensions="${project.dimensions.join(',')}" data-project-id="${project.id}" aria-roledescription="slide" aria-label="${index + 1} of ${sortedProjects.length}">
+            <article class="project-card" data-dimensions="${project.dimensions.join(',')}" data-project-id="${project.id}">
                 <a href="#project/${project.id}" class="project-card-link" data-project-id="${project.id}" aria-labelledby="project-title-${project.id}">
                     <div class="project-card-media">
-                        <img src="${project.image}" alt="" class="project-image" width="960" height="600" loading="lazy" decoding="async" onerror="this.hidden=true">
+                        <img src="${project.image}" alt="" class="project-image" width="960" height="600" loading="${featuredIds.includes(project.id) ? 'eager' : 'lazy'}" decoding="async" onerror="this.hidden=true">
                     </div>
                     <div class="project-card-content">
-                        <div class="project-card-meta"><p class="project-category">${categories}</p><span class="project-card-date">${project.date}</span></div>
-                        <h3 class="project-title" id="project-title-${project.id}">${title}</h3>
+                        <div class="project-card-meta"><span class="project-card-date">${project.date}</span></div>
+                        <h3 class="project-title" id="project-title-${project.id}">${title}<span aria-hidden="true">↗</span></h3>
                         <p class="project-description">${summary}</p>
-                        <div class="project-card-footer"><span>Details</span><span aria-hidden="true">↗</span></div>
                     </div>
                 </a>
             </article>
@@ -222,68 +209,6 @@ function renderProjects() {
             navigateToProject(Number(link.dataset.projectId));
         });
     });
-}
-
-let syncProjectGallery = () => {};
-
-function initProjectCarousel() {
-    const track = document.getElementById('projectsGrid');
-    const previous = document.getElementById('projectsPrev');
-    const next = document.getElementById('projectsNext');
-    const position = document.getElementById('projectPosition');
-    if (!track || !previous || !next || !position) return;
-    const slides = () => [...track.querySelectorAll('.project-card')].filter(card => !card.hidden);
-    const nearestIndex = cards => {
-        const origin = track.getBoundingClientRect().left;
-        let nearest = 0;
-        cards.forEach((card, index) => {
-            if (Math.abs(card.getBoundingClientRect().left - origin) < Math.abs(cards[nearest].getBoundingClientRect().left - origin)) nearest = index;
-        });
-        return nearest;
-    };
-    const update = () => {
-        const cards = slides();
-        const frame = track.getBoundingClientRect();
-        const inView = cards.map((card, index) => ({ bounds: card.getBoundingClientRect(), index }))
-            .filter(({ bounds }) => Math.min(bounds.right, frame.right) - Math.max(bounds.left, frame.left) >= bounds.width * 0.5);
-        const first = inView.length ? inView[0].index + 1 : (cards.length ? nearestIndex(cards) + 1 : 0);
-        const last = inView.length ? inView[inView.length - 1].index + 1 : first;
-        const range = first === last ? String(first).padStart(2, '0') : `${String(first).padStart(2, '0')}–${String(last).padStart(2, '0')}`;
-        position.textContent = `${range} / ${String(cards.length).padStart(2, '0')}`;
-        previous.disabled = !cards.length || track.scrollLeft <= 2;
-        next.disabled = !cards.length || track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-    };
-    const goTo = index => {
-        const cards = slides();
-        if (!cards.length) return;
-        const card = cards[Math.max(0, Math.min(index, cards.length - 1))];
-        const left = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
-        track.scrollTo({ left, behavior: motionBehavior() });
-        requestAnimationFrame(update);
-    };
-    previous.addEventListener('click', () => goTo(nearestIndex(slides()) - 1));
-    next.addEventListener('click', () => goTo(nearestIndex(slides()) + 1));
-    track.addEventListener('keydown', event => {
-        if (event.target !== track) return;
-        const index = nearestIndex(slides());
-        if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(index - 1); }
-        else if (event.key === 'ArrowRight') { event.preventDefault(); goTo(index + 1); }
-        else if (event.key === 'Home') { event.preventDefault(); goTo(0); }
-        else if (event.key === 'End') { event.preventDefault(); goTo(slides().length - 1); }
-    });
-    let queued = false;
-    track.addEventListener('scroll', () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => { queued = false; update(); });
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
-    syncProjectGallery = (reset = false) => {
-        if (reset) track.scrollTo({ left: 0, behavior: 'auto' });
-        requestAnimationFrame(update);
-    };
-    update();
 }
 
 function renderExperience() {
@@ -314,7 +239,7 @@ function renderContact() {
     const socialLinksHTML = Object.entries(contactData.socialLinks)
         .filter(([key, value]) => value) // Only show if link exists
         .map(([platform, url]) => {
-            const label = platform.charAt(0).toUpperCase() + platform.slice(1);
+            const label = platform === 'github' ? 'GitHub' : platform.charAt(0).toUpperCase() + platform.slice(1);
             return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="${label}">
                 ${label}
             </a>`;
@@ -355,14 +280,27 @@ function renderContact() {
                 <textarea id="message" name="message" rows="3" placeholder="Tell me what you have in mind." required></textarea>
             </div>
             <div class="contact-form-footer">
-                <button type="submit" class="submit-btn">Compose email <span aria-hidden="true">↗</span></button>
-                <p class="form-note">Opens a draft in your email app.</p>
+                <button type="submit" class="submit-btn" aria-haspopup="dialog" aria-controls="emailOptions">Compose email <span aria-hidden="true">→</span></button>
+                <p class="form-note">Choose an email app to finish sending.</p>
             </div>
         </form>
+        <dialog id="emailOptions" class="email-options" aria-labelledby="emailTitle">
+            <div class="email-options-header">
+                <h2 id="emailTitle">Email Birkan</h2>
+                <button type="button" aria-label="Close email options" class="email-close">×</button>
+            </div>
+            <div class="email-recipient">
+                <span>${contactData.email}</span>
+                <button type="button" class="contact-copy-email" data-copy-email="${contactData.email}" aria-label="Copy email address">Copy</button>
+                <span class="contact-copy-status" role="status"></span>
+            </div>
+            <a data-mail-app>Open email app <span aria-hidden="true">↗</span></a>
+            <a data-gmail target="_blank" rel="noopener noreferrer">Open Gmail <span aria-hidden="true">↗</span></a>
+        </dialog>
     `;
 
     contactContent.querySelectorAll('.contact-copy-email').forEach(copyEmailLink => {
-        const copyEmailStatus = copyEmailLink.closest('.contact-primary, .contact-detail')?.querySelector('.contact-copy-status');
+        const copyEmailStatus = copyEmailLink.closest('.contact-primary, .contact-detail, .email-recipient')?.querySelector('.contact-copy-status');
         copyEmailLink.addEventListener('click', async (event) => {
             event.preventDefault();
             const email = copyEmailLink.dataset.copyEmail;
@@ -400,103 +338,52 @@ function initProjectFiltering() {
     const buttons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('#projectsGrid .project-card');
     const status = document.getElementById('projectFilterStatus');
-    buttons.forEach(button => {
-        button.addEventListener('click', () => {
-            buttons.forEach(item => {
-                const active = item === button;
-                item.classList.toggle('active', active);
-                item.setAttribute('aria-pressed', String(active));
-            });
-            let count = 0;
-            cards.forEach(card => {
-                const show = button.dataset.filter === 'all' || card.dataset.dimensions.split(',').includes(button.dataset.filter);
-                card.hidden = !show;
-                if (show) count++;
-            });
-            [...cards].filter(card => !card.hidden).forEach((card, index) => card.setAttribute('aria-label', `${index + 1} of ${count}`));
-            syncProjectGallery(true);
-            if (status) status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} in ${button.textContent.trim()}.`;
+    function filterProjects(button) {
+        buttons.forEach(item => {
+            item.classList.toggle('active', item === button);
+            item.setAttribute('aria-pressed', String(item === button));
         });
-    });
-}
-
-// ============================================
-// SCROLL ANIMATIONS
-// ============================================
-
-function initScrollAnimations() {
-    if (!('IntersectionObserver' in window)) {
-        document.querySelectorAll('.section').forEach(section => section.classList.add('fade-in-visible'));
-        initScrollProgress();
-        return;
+        const filter = button.dataset.filter;
+        let count = 0;
+        cards.forEach(card => {
+            card.hidden = filter !== 'all' && !card.dataset.dimensions.split(',').includes(filter);
+            card.classList.toggle('featured', !card.hidden && count < 2);
+            if (!card.hidden) count++;
+        });
+        status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} in ${button.textContent.trim()}.`;
     }
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-visible');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.section').forEach(section => observer.observe(section));
-
-    initScrollSpy();
-    initScrollProgress();
+    buttons.forEach(button => button.addEventListener('click', () => filterProjects(button)));
+    filterProjects(document.querySelector('.filter-btn.active'));
 }
 
 function initScrollSpy() {
-    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
-    if (!navLinks.length) return;
-
-    const linkBySection = new Map();
-    navLinks.forEach(link => {
-        const id = link.getAttribute('href').slice(1);
-        const section = document.getElementById(id);
-        if (section) linkBySection.set(section, link);
-    });
-    if (!linkBySection.size) return;
-
-    const setActive = (link) => {
-        navLinks.forEach(l => {
-            if (l === link) {
-                l.setAttribute('aria-current', 'page');
-                l.classList.add('active');
-            } else {
-                l.removeAttribute('aria-current');
-                l.classList.remove('active');
-            }
+    const links = [...document.querySelectorAll('.nav-link')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const navbar = document.getElementById('navbar');
+    const page = document.getElementById('pageContainer');
+    let active;
+    const update = () => {
+        let current;
+        if (!page.classList.contains('hidden')) {
+            current = page.querySelector('.dimension-page') ? 'dimensions' : 'projects';
+        } else {
+            const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            const threshold = navbar.offsetHeight + 48;
+            current = bottom ? 'contact' : sections.findLast(section => section.getBoundingClientRect().top <= threshold)?.id;
+        }
+        if (active === current) return;
+        active = current;
+        links.forEach((link, i) => {
+            const selected = sections[i].id === current;
+            link.classList.toggle('active', selected);
+            if (selected) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
         });
     };
-
-    const spy = new IntersectionObserver((entries) => {
-        const visible = entries
-            .filter(e => e.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const link = linkBySection.get(visible.target);
-        if (link) setActive(link);
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
-
-    linkBySection.forEach((_, section) => spy.observe(section));
-}
-
-function initScrollProgress() {
-    let bar = document.getElementById('scrollProgress');
-    if (!bar) {
-        bar = document.createElement('div');
-        bar.id = 'scrollProgress';
-        bar.className = 'scroll-progress';
-        document.body.appendChild(bar);
-    }
-    const update = () => {
-        const doc = document.documentElement;
-        const scrollable = doc.scrollHeight - doc.clientHeight;
-        const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-        bar.style.transform = `scaleX(${pct / 100})`;
-    };
-    update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    new ResizeObserver(update).observe(document.body);
+    update();
 }
 
 // ============================================
@@ -506,9 +393,35 @@ function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
     
-    // Check if already initialized to prevent duplicate listeners
     if (form.dataset.initialized === 'true') return;
     form.dataset.initialized = 'true';
+
+    const dialog = document.getElementById('emailOptions');
+    const mailApp = dialog.querySelector('[data-mail-app]');
+    const gmail = dialog.querySelector('[data-gmail]');
+    function showOptions(body = '') {
+        const recipient = contactData.email;
+        const subject = encodeURIComponent('Contact from portfolio');
+        const message = encodeURIComponent(body);
+        mailApp.href = `mailto:${recipient}` + (body ? `?subject=${subject}&body=${message}` : '');
+        gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}`
+            + (body ? `&su=${subject}&body=${message}` : '');
+        dialog.querySelector('.contact-copy-status').textContent = '';
+        dialog.showModal();
+    }
+
+    document.getElementById('emailMe').addEventListener('click', () => showOptions());
+    dialog.querySelector('.email-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        mailApp.removeAttribute('href');
+        gmail.removeAttribute('href');
+    });
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -530,12 +443,7 @@ function initContactForm() {
             return;
         }
 
-        const subject = encodeURIComponent('Contact from portfolio');
-        const body = encodeURIComponent(`Name: ${name}
-Email: ${email}
-
-${message}`);
-        window.location.href = `mailto:${contactData.email}?subject=${subject}&body=${body}`;
+        showOptions(`Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`);
     });
 }
 
@@ -562,8 +470,7 @@ function getProjectFullText(project) {
         project.details?.problem,
         project.details?.solution,
         ...(project.details?.methodology || []),
-        ...(project.details?.results || []),
-        ...(project.details?.subpages || []).map(sp => sp.content)
+        ...(project.details?.results || [])
     ];
     return parts.filter(Boolean).join(' ');
 }
@@ -582,6 +489,9 @@ function rememberHomePosition() {
 }
 
 function focusDetailPage() {
+    const back = document.getElementById('backButton');
+    const inArticle = document.querySelector('.subpage-detail-page');
+    back.querySelector('span').textContent = inArticle ? 'Back to project' : 'Back to portfolio';
     const heading = document.querySelector('#pageContent h1');
     if (heading) {
         heading.setAttribute('tabindex', '-1');
@@ -592,7 +502,11 @@ function focusDetailPage() {
 }
 
 function initRouting() {
-    document.getElementById('backButton')?.addEventListener('click', () => navigateToHome());
+    document.getElementById('backButton')?.addEventListener('click', () => {
+        const state = window.history.state;
+        if (state?.type === 'subpage') navigateToProject(state.projectId);
+        else navigateToHome();
+    });
     window.addEventListener('popstate', event => {
         const state = event.state;
         if (state?.type === 'dimension') navigateToDimension(state.id, false);
@@ -623,13 +537,11 @@ function handleInitialRoute() {
         const section = document.getElementById(parts[0]);
         const sectionId = section?.classList.contains('section') ? section.id : 'about';
         window.history.replaceState({ type: 'home', sectionId }, '', `#${sectionId}`);
-        setHomeView(true);
         if (sectionId !== 'about') navigateToHome(false, sectionId);
     }
 }
 
 function navigateToHome(updateHistory = true, sectionId = null) {
-    setHomeView(true);
     const page = document.getElementById('pageContainer');
     const wasDetail = page && !page.classList.contains('hidden');
     page?.classList.add('hidden');
@@ -641,7 +553,6 @@ function navigateToHome(updateHistory = true, sectionId = null) {
         if (wasDetail) window.history.pushState(state, '', hash);
         else window.history.replaceState(state, '', hash);
     }
-    syncProjectGallery();
     if (sectionId) {
         const section = document.getElementById(sectionId);
         if (!section) return;
@@ -671,7 +582,6 @@ function navigateToDimension(dimensionId, updateHistory = true) {
 
     if (!pageContainer || !pageContent) return;
     if (updateHistory) rememberHomePosition();
-    setHomeView(false);
 
     // Hide main sections
     mainSections.forEach(section => {
@@ -718,9 +628,9 @@ function navigateToDimension(dimensionId, updateHistory = true) {
             </div>
             <div class="dimension-page-header">
                 <div class="dimension-page-title-section">
-                    <span class="detail-eyebrow">Areas of practice</span>
                     <h1 class="dimension-page-title">${dimension.title}</h1>
                     <p class="dimension-page-subtitle">${dimension.subtitle}</p>
+                    <p class="dimension-page-subtitle">${dimension.pageContent.overview}</p>
                 </div>
             </div>
             <div class="dimension-projects-section-top">
@@ -730,12 +640,8 @@ function navigateToDimension(dimensionId, updateHistory = true) {
                 </div>
             </div>
             <div class="dimension-page-content">
-                <div class="dimension-overview">
-                    <h2>Overview</h2>
-                    <p>${dimension.pageContent.overview}</p>
-                </div>
                 <div class="dimension-research-areas">
-                    <h2>Research areas</h2>
+                    <h2>Topics</h2>
                     <div class="research-areas-grid">
                         ${dimension.pageContent.researchAreas.map(area => `<span class="research-area-tag">${area}</span>`).join('')}
                     </div>
@@ -788,7 +694,6 @@ function navigateToProject(projectId, updateHistory = true) {
 
     if (!pageContainer || !pageContent) return;
     if (updateHistory) rememberHomePosition();
-    setHomeView(false);
 
     // Hide main sections
     mainSections.forEach(section => {
@@ -802,32 +707,22 @@ function navigateToProject(projectId, updateHistory = true) {
         <div class="project-subpages">
             <h2>Explore the project</h2>
             <div class="subpages-grid">
-                ${project.details.subpages.map((subpage, index) => {
-                    // Get first sentence or first 120 chars as preview
-                    const firstSentence = subpage.content.split(/\.\s+/)[0] + '.';
-                    const preview = firstSentence.length > 150 ? subpage.content.substring(0, 147) + '...' : firstSentence;
-                    
-                    return `
+                ${project.details.subpages.map((subpage, index) => `
                     <a href="#project/${project.id}/${subpage.id}" class="subpage-card" data-subpage-id="${subpage.id}">
                         <div class="subpage-card-header">
                             <span class="subpage-card-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-                            <h3>${subpage.title}</h3>
-                        </div>
-                        <p class="subpage-card-preview">${preview}</p>
-                        <div class="subpage-card-footer">
-                            <span class="subpage-link">Read more</span>
+                            <h3>${subpage.title}</h3><span aria-hidden="true">→</span>
                         </div>
                     </a>
-                `;
-                }).join('')}
+                `).join('')}
             </div>
         </div>
     ` : '';
 
-    const linksHTML = project.links ? `
+    const linksHTML = Object.values(project.links || {}).some(Boolean) ? `
         <div class="project-detail-links">
-            ${project.links.live ? `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-detail-link">Live Demo</a>` : ''}
-            ${project.links.github ? `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="project-detail-link">GitHub</a>` : ''}
+            ${project.links.live ? `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-detail-link">Live Demo ↗</a>` : ''}
+            ${project.links.github ? `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="project-detail-link">${project.links.github === contactData.socialLinks.github ? 'GitHub profile' : 'Source code'} ↗</a>` : ''}
             ${project.links.pdf ? `<a href="${project.links.pdf}" target="_blank" rel="noopener noreferrer" class="project-detail-link">${project.links.pdfLabel || 'View PDF'}</a>` : ''}
         </div>
     ` : '';
@@ -835,11 +730,7 @@ function navigateToProject(projectId, updateHistory = true) {
     const galleryHTML = project.details.gallery && project.details.gallery.length > 0 ? `
         <section class="project-gallery">
             <div class="project-gallery-header">
-                <div>
-                    <p class="project-gallery-eyebrow">Feature walkthrough</p>
-                    <h3>See ${project.title} in action</h3>
-                    <p class="project-gallery-subtitle">Slide through every feature without leaving this page.</p>
-                </div>
+                <h2>Walkthrough</h2>
                 <div class="project-gallery-counter" aria-live="polite">
                     <span class="current-index">1</span>
                     <span class="separator">/</span>
@@ -859,7 +750,6 @@ function navigateToProject(projectId, updateHistory = true) {
                                 <img src="${item.src}" alt="${item.caption || `${project.title} feature ${index + 1}`}" loading="lazy" decoding="async" onerror="this.style.display='none'">
                             </div>
                             <div class="feature-card-body">
-                                <span class="feature-card-index">Feature ${index + 1}</span>
                                 ${item.caption ? `<p>${item.caption}</p>` : ''}
                             </div>
                         </article>
@@ -877,7 +767,6 @@ function navigateToProject(projectId, updateHistory = true) {
 
     const primaryDimension = dimensionsData[project.dimensions[0]];
     const readingMinutes = estimateReadingTime(getProjectFullText(project));
-    const leadOutcome = project.details?.results?.[0];
 
     // Build TOC entries from sections
     const tocSections = [
@@ -913,16 +802,13 @@ function navigateToProject(projectId, updateHistory = true) {
                 <span class="breadcrumb-separator">/</span>
                 <a href="#dimension/${project.dimensions[0]}" class="breadcrumb-link" data-dimension="${project.dimensions[0]}">${primaryDimension?.title || project.dimensions[0]}</a>
                 <span class="breadcrumb-separator">/</span>
-                <span class="breadcrumb-current">${project.title}</span>
+                <span class="breadcrumb-current">${project.cardTitle || project.title}</span>
             </div>
             
+            <h1 class="project-detail-title">${project.title}</h1>
             <div class="project-detail-hero">
                 <div class="project-detail-header">
                     <div class="project-detail-title-section">
-                        <div class="project-detail-dimensions">
-                            ${project.dimensions.map(dim => `<span class="project-dimension-tag">${dimensionsData[dim]?.title || dim}</span>`).join('')}
-                        </div>
-                        <h1 class="project-detail-title">${project.title}</h1>
                         <p class="project-detail-description">${project.description}</p>
                         <div class="project-detail-meta">
                             <span class="project-detail-date">${project.date}</span>
@@ -932,12 +818,11 @@ function navigateToProject(projectId, updateHistory = true) {
                             </div>
                             ${linksHTML}
                         </div>
-                        ${leadOutcome ? `<p class="project-lead-outcome"><span>At a glance</span>${leadOutcome}</p>` : ''}
                     </div>
                 </div>
-                <div class="project-detail-image">
+                <a class="project-detail-image" href="${project.image}" target="_blank" rel="noopener noreferrer" aria-label="View full-size image of ${project.cardTitle || project.title}">
                     <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
-                </div>
+                </a>
             </div>
             
             ${galleryHTML}
@@ -1066,7 +951,6 @@ function navigateToSubpage(projectId, subpageId, updateHistory = true) {
 
     if (!pageContainer || !pageContent) return;
     if (updateHistory) rememberHomePosition();
-    setHomeView(false);
 
     // Hide main sections
     mainSections.forEach(section => {
@@ -1137,7 +1021,7 @@ function navigateToSubpage(projectId, subpageId, updateHistory = true) {
                     <a class="subpage-video-item" href="${video.url}" target="_blank" rel="noopener noreferrer">
                         <div class="subpage-video-label">${video.title}</div>
                         <div class="subpage-video-thumb">
-                            ${thumb ? `<img src="${thumb}" alt="${video.title}" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg'">` : ''}
+                            ${thumb ? `<img src="${thumb}" alt="${video.title}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg'">` : ''}
                             <div class="subpage-video-play">
                                 <svg viewBox="0 0 68 48" width="68" height="48" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00"/>
@@ -1171,10 +1055,7 @@ function navigateToSubpage(projectId, subpageId, updateHistory = true) {
 
     const ctaHTML = `
         <div class="subpage-cta">
-            <span class="detail-eyebrow">Full case study</span>
-            <h2 class="subpage-cta-title">${project.cardTitle || project.title}</h2>
-            <p class="subpage-cta-text">Explore the methods, results, and project resources.</p>
-            <a href="#project/${projectId}" class="subpage-cta-button" data-project-id="${projectId}">View project <span aria-hidden="true">↗</span></a>
+            <a href="#project/${projectId}" class="subpage-cta-button" data-project-id="${projectId}"><span aria-hidden="true">←</span> Back to ${project.cardTitle || project.title}</a>
         </div>
     `;
     
@@ -1188,19 +1069,15 @@ function navigateToSubpage(projectId, subpageId, updateHistory = true) {
                 <span class="breadcrumb-separator">/</span>
                 <a href="#dimension/${project.dimensions[0]}" class="breadcrumb-link" data-dimension="${project.dimensions[0]}">${primaryDimension?.title || project.dimensions[0]}</a>
                 <span class="breadcrumb-separator">/</span>
-                <a href="#project/${projectId}" class="breadcrumb-link" data-project-id="${projectId}">${project.title}</a>
+                <a href="#project/${projectId}" class="breadcrumb-link" data-project-id="${projectId}">${project.cardTitle || project.title}</a>
                 <span class="breadcrumb-separator">/</span>
                 <span class="breadcrumb-current">${subpage.title}</span>
             </div>
             
             <div class="subpage-hero">
                 <div class="subpage-header">
-                    <span class="detail-eyebrow">Project notes</span>
                     <h1 class="subpage-title">${subpage.title}</h1>
                     <div class="subpage-meta-row">
-                        <div class="subpage-project-info">
-                            Part of <span class="subpage-project-name">${project.title}</span>
-                        </div>
                         <span class="subpage-reading-time">${estimateReadingTime(subpage.content)} min read</span>
                     </div>
                 </div>
@@ -1350,6 +1227,7 @@ function initFeatureSliders() {
 
         const update = () => {
             track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            cards.forEach((card, index) => { card.inert = index !== currentIndex; });
             prevBtn.disabled = currentIndex === 0;
             nextBtn.disabled = currentIndex === cards.length - 1;
 
