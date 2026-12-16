@@ -131,10 +131,10 @@ function renderAbout() {
             <p class="about-bio">${aboutData.bio}</p>
             <p class="about-interests">${aboutData.interests}</p>
             <div class="about-actions">
-                <a href="mailto:${contactData.email}">
+                <button type="button" id="emailMe" aria-haspopup="dialog" aria-controls="emailOptions">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
                     Email me
-                </a>
+                </button>
                 ${contactData.socialLinks.github ? `<a href="${contactData.socialLinks.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : ''}
             </div>
         </div>
@@ -275,14 +275,27 @@ function renderContact() {
                 <textarea id="message" name="message" rows="3" placeholder="Tell me what you have in mind." required></textarea>
             </div>
             <div class="contact-form-footer">
-                <button type="submit" class="submit-btn">Compose email <span aria-hidden="true">↗</span></button>
-                <p class="form-note">Opens a draft in your email app.</p>
+                <button type="submit" class="submit-btn" aria-haspopup="dialog" aria-controls="emailOptions">Compose email <span aria-hidden="true">→</span></button>
+                <p class="form-note">Choose an email app to finish sending.</p>
             </div>
         </form>
+        <dialog id="emailOptions" class="email-options" aria-labelledby="emailTitle">
+            <div class="email-options-header">
+                <h2 id="emailTitle">Email Birkan</h2>
+                <button type="button" aria-label="Close email options" class="email-close">×</button>
+            </div>
+            <div class="email-recipient">
+                <span>${contactData.email}</span>
+                <button type="button" class="contact-copy-email" data-copy-email="${contactData.email}" aria-label="Copy email address">Copy</button>
+                <span class="contact-copy-status" role="status"></span>
+            </div>
+            <a data-mail-app>Open email app <span aria-hidden="true">↗</span></a>
+            <a data-gmail target="_blank" rel="noopener noreferrer">Open Gmail <span aria-hidden="true">↗</span></a>
+        </dialog>
     `;
 
     contactContent.querySelectorAll('.contact-copy-email').forEach(copyEmailLink => {
-        const copyEmailStatus = copyEmailLink.closest('.contact-primary, .contact-detail')?.querySelector('.contact-copy-status');
+        const copyEmailStatus = copyEmailLink.closest('.contact-primary, .contact-detail, .email-recipient')?.querySelector('.contact-copy-status');
         copyEmailLink.addEventListener('click', async (event) => {
             event.preventDefault();
             const email = copyEmailLink.dataset.copyEmail;
@@ -375,9 +388,35 @@ function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
     
-    // Check if already initialized to prevent duplicate listeners
     if (form.dataset.initialized === 'true') return;
     form.dataset.initialized = 'true';
+
+    const dialog = document.getElementById('emailOptions');
+    const mailApp = dialog.querySelector('[data-mail-app]');
+    const gmail = dialog.querySelector('[data-gmail]');
+    function showOptions(body = '') {
+        const recipient = contactData.email;
+        const subject = encodeURIComponent('Contact from portfolio');
+        const message = encodeURIComponent(body);
+        mailApp.href = `mailto:${recipient}` + (body ? `?subject=${subject}&body=${message}` : '');
+        gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}`
+            + (body ? `&su=${subject}&body=${message}` : '');
+        dialog.querySelector('.contact-copy-status').textContent = '';
+        dialog.showModal();
+    }
+
+    document.getElementById('emailMe').addEventListener('click', () => showOptions());
+    dialog.querySelector('.email-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        mailApp.removeAttribute('href');
+        gmail.removeAttribute('href');
+    });
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -399,12 +438,7 @@ function initContactForm() {
             return;
         }
 
-        const subject = encodeURIComponent('Contact from portfolio');
-        const body = encodeURIComponent(`Name: ${name}
-Email: ${email}
-
-${message}`);
-        window.location.href = `mailto:${contactData.email}?subject=${subject}&body=${body}`;
+        showOptions(`Name: ${name}\r\nEmail: ${email}\r\n\r\n${message}`);
     });
 }
 
