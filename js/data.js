@@ -10,10 +10,8 @@
 // ============================================
 const aboutData = {
     name: "Birkan Celik",
-    title: "Computer Engineering Master's Student",
-    tagline: "AI systems, designed around people.",
-    location: "Politecnico di Milano · Milan, Italy",
-    bio: "I’m pursuing a master’s degree in Computer Science & Engineering at Politecnico di Milano. I build AI systems at the intersection of human-computer interaction and biomedical signals. My work connects research with practical tools for the people who use them.",
+    bio: "I’m a master’s student in Computer Science and Engineering at Politecnico di Milano.",
+    interests: "I’ve helped build a keyboard that reads brain signals and smart glasses that remind you to take a screen break.",
     profileImage: "images/birkan_furhat_selfie.jpg",
 };
 
@@ -24,13 +22,13 @@ const dimensionsData = {
     hci: {
         id: "hci",
         title: "HCI",
-        subtitle: "Human-Computer Interaction",
-        summary: "Sketch recognition, tangible interfaces, and accessible learning tools.",
+        subtitle: "Human–computer interaction",
+        summary: "How people draw, learn to code and spot manipulative design.",
         description: "Previously researched and developed sketch recognition models by integrating human perception principles at Koc University Intelligent User Interfaces Laboratory. Worked on accessible e-learning interfaces and tangible computing to improve human-computer interaction.",
         icon: "", // Removed emoji for elegant design
         color: "#B8B8B3",
         pageContent: {
-            overview: "My work in Human-Computer Interaction focuses on creating more intuitive and accessible interfaces that bridge the gap between human cognition and digital systems. Through previous research at Koc University's Intelligent User Interfaces Laboratory, I explored how we can make technology more natural and inclusive.",
+            overview: "At Koç University I studied how people interpret sketches. That question of how we read visual cues also turns up in my work on programming with physical cards and recognizing addictive design in apps.",
             highlights: [
                 "Sketch recognition using deep learning and human perception principles",
                 "Accessible e-learning interfaces for diverse learners",
@@ -47,37 +45,37 @@ const dimensionsData = {
     },
     startup: {
         id: "startup",
-        title: "Products & Prototypes",
-        subtitle: "Personal Projects & Innovation",
-        summary: "AI applications and prototypes that turn an idea into a practical tool.",
+        title: "Products",
+        subtitle: "Products & prototypes",
+        summary: "Reviewing contracts in Word and tracking flight prices on a phone.",
         description: "Projects I work on in my free time alongside my studies and research. These include intelligent web applications and other innovative solutions that combine technical expertise with practical applications.",
         icon: "", // Removed emoji for elegant design
         color: "#B8B8B3",
         pageContent: {
-            overview: "My startup ideas represent a space for experimentation and innovation. These initiatives allow me to explore new technologies, solve interesting problems, and build solutions that combine my technical skills with creative thinking.",
+            overview: "For PAIR LEGAL, I worked with a legal advisor on a way to review suggestions inside Word. On ATLAS, our team built a flight search that remembers a route and checks it again later.",
             highlights: [
                 "AI-powered applications",
                 "Innovative problem-solving approaches",
                 "Full-stack development projects"
             ],
             researchAreas: [
-                "Autonomous Systems",
-                "AI Applications",
-                "Full-Stack Development",
-                "Innovation & Prototyping"
+                "Contract review",
+                "Document search",
+                "Flight tracking",
+                "Mobile development"
             ]
         }
     },
     biomedical: {
         id: "biomedical",
-        title: "Healthcare & AI",
-        subtitle: "Healthcare Technology",
-        summary: "EEG signal processing, neural interfaces, and assistive communication.",
+        title: "Health & AI",
+        subtitle: "Health & AI",
+        summary: "Typing with brain signals, reading EEG recordings and tracking screen use.",
         description: "Researching brain-computer interfaces and neural engineering at University of Essex. Preprocessing EEG data through spectral analysis and engineering deep learning models for mental state classification to improve healthcare outcomes.",
         icon: "", // Removed emoji for elegant design
         color: "#B8B8B3",
         pageContent: {
-            overview: "My research in biomedical signals focuses on understanding and interpreting neural data to create assistive technologies and improve healthcare outcomes. Working with EEG data and brain-computer interfaces, I develop deep learning models that can decode mental states and neural patterns.",
+            overview: "At the University of Essex I studied EEG recordings from people solving math puzzles. In a separate project, Arda Gürsul and I used the brain’s response to a flashing letter to build a keyboard.",
             highlights: [
                 "EEG signal preprocessing and spectral analysis",
                 "Deep learning models for mental state classification",
@@ -104,17 +102,17 @@ const projectsData = [
         id: 10,
         title: "PAIR LEGAL: AI-Powered Contract Copilot",
         cardTitle: "PAIR LEGAL",
-        cardSummary: "AI contract review inside Microsoft Word, with clause analysis, precedent search, and document Q&A.",
+        cardSummary: "I built a Word add-in that finds similar clauses in past contracts and suggests edits a lawyer can accept as tracked changes.",
         description: "A Microsoft Word add-in that automates first-pass contract review, helps legal teams spot risks, and keeps language consistent — all without leaving Word.",
-        image: "images/Pair/how_pair_legal_initiates.png",
+        image: "images/Pair/autosuggest_feature_during_review.png",
         techStack: ["React", "Office.js", "Fluent UI", "Azure Functions", "Node.js", "OpenAI", "RAG"],
         dimensions: ["startup"],
         links: {},
-        date: "2024-2025",
+        date: "2024–2025",
         details: {
-            overview: "PAIR LEGAL is a contract review assistant that lives inside Microsoft Word. The idea is simple: instead of bouncing between Word, a separate AI tool, and email threads, a lawyer does the whole review in one place. It reviews a full contract automatically, explains any clause you select, searches your past contracts for similar language, and answers plain-English questions about a document. Each of those features knows the contract's context — its type, the parties, and which side you're on — so the suggestions are about your deal rather than generic boilerplate. And it does all of this without disturbing Word's formatting or track changes.",
-            problem: "Contract review eats hours. A lawyer reads each clause by hand, jumps to an external AI tool to sanity-check something, then back to Word, then to an email thread — and in all that switching, real risks slip through and clauses get missed. Language drifts from one contract to the next because there is no easy way to reuse what already worked. The tools meant to help often make it worse: they mangle Word's formatting, ignore track changes, or simply don't work for teams that operate in more than one language. Reviews get slower, risk goes up, and the firm's own accumulated contract knowledge sits unused.",
-            solution: "PAIR LEGAL pulls all of that back into Word. It reviews the whole document automatically and flags risks and missing clauses. Select any passage and it analyzes that clause on the spot. It searches your contract library for language you have used before, so similar deals stay consistent. And you can ask it questions about a document in plain English. Because every feature reads the same contract context and writes through Word's native track changes, nothing breaks and nothing has to leave the document.",
+            overview: "I worked with legal advisor Erge Çevik to design a contract review tool inside Microsoft Word. Before a review, the lawyer identifies the parties and says which side they represent. That detail matters because a clause that protects one party can create a risk for the other.",
+            problem: "Reviewing a single clause could mean opening an old agreement, finding a similar passage and then switching back to Word to mark up the draft. We wanted to keep that comparison close to the text being edited.",
+            solution: "The add-in puts suggested wording beside the original clause. A lawyer can search earlier agreements, ask questions about the draft and decide which changes to accept. Word records accepted edits in Track Changes.",
             methodology: [
                 "Built an onboarding step that captures the contract's context — type, parties, and the side you represent — and feeds it into every later suggestion.",
                 "Wrote the automatic review to scan a whole contract in seconds and return grouped suggestions, risk flags, and missing-clause alerts, each with a before/after comparison.",
@@ -175,7 +173,7 @@ const projectsData = [
                 },
                 {
                     id: "supporting-features",
-                    title: "Seamless Integration & User Experience",
+                    title: "Track Changes and language settings",
                     content: "PAIR LEGAL is built to fit the way lawyers already work rather than ask them to change it.\n\nThe contract details you enter at the start carry through every feature, so the AI always has your context when it makes a suggestion. When it spots a missing clause, it hands you sample text ready to paste, so the gap closes quickly.\n\nIt stays inside Word's own behavior: formatting holds, track changes work as they should, and you can jump straight to the relevant section. The interface is fully bilingual (Turkish/English) and remembers which language you prefer.\n\nYour work also follows you between features. Accepted suggestions, uploaded libraries, and chat histories all stay put, so you can start a review, break off to analyze a clause, search for similar language, and come back without losing your place."
                 }
             ]
@@ -185,15 +183,15 @@ const projectsData = [
         id: 3,
         title: "Sketch Recognition Models",
         cardTitle: "Sketch Recognition",
-        cardSummary: "Deep learning shaped by human perception, supported by crowdsourced data and in-person experiments.",
+        cardSummary: "Could a model learn to read an ambiguous sketch the way a person does? I tested it using drawings and labels collected online and in person.",
         description: "Sketch recognition models built around how people actually perceive drawings, developed at Koç University's Intelligent User Interfaces Laboratory (Nov 2018 – June 2024). The work combined deep learning with real-time databases and a large dataset gathered three ways: web scraping, Amazon MTurk crowdsourcing, and in-person experiments.",
         image: "images/sketch_recognition.png",
         techStack: ["Python", "Deep Learning", "TensorFlow", "PyTorch"],
         dimensions: ["hci"],
         links: {},
-        date: "2018 - 2024",
+        date: "2018–2024",
         details: {
-            overview: "This project develops sketch recognition models that borrow from how people read drawings. A line sketch is ambiguous on its own; what makes it legible is the perceptual shortcuts a human viewer brings to it. Building those same priors into the model produces recognition that is both more accurate and closer to how a person would label the sketch themselves.",
+            overview: "At Koç University’s Intelligent User Interfaces Laboratory, I studied how people make sense of line drawings. I combined online sketches, crowdsourced labels and in-person experiments to test whether cues people rely on could also help a recognition model.",
             problem: "Most sketch recognition systems miss the subtle cues people rely on when they look at a drawing. Without that perceptual grounding, they stumble on exactly the cases a person would find obvious.",
             solution: "I built deep learning models that fold in those perceptual principles and trained them on data gathered from several sources — web scraping for scale, Amazon MTurk for crowdsourced labels, and face-to-face experiments for controlled, high-quality samples.",
             methodology: [
@@ -227,7 +225,7 @@ const projectsData = [
         id: 4,
         title: "EEG Mental State Classification",
         cardTitle: "EEG Mental States",
-        cardSummary: "Signal processing and deep learning to investigate workload, math anxiety, fatigue, and attention.",
+        cardSummary: "At Essex, I used EEG recordings to study attention and anxiety while students solved math puzzles.",
         description: "I contributed to an EEG study of the cognitive states people move through while solving math problems, run at the University of Essex Brain-Computer Interfaces & Neural Engineering Laboratory. My part was preprocessing the raw EEG through spectral analysis and building deep learning models for mental state classification, which fed into the team's identification of distinct neural patterns for Mental Workload, Math Anxiety, Fatigue, and Attention across participants with high and low math anxiety.",
         image: "images/mental_state.png",
         techStack: ["MATLAB", "Python", "Deep Learning", "PyTorch", "TensorFlow", "EEG", "Signal Processing", "Spectral Analysis", "EEGLAB", "Independent Component Analysis"],
@@ -237,7 +235,7 @@ const projectsData = [
         },
         date: "2023",
         details: {
-            overview: "At the University of Essex Brain-Computer Interfaces & Neural Engineering Laboratory, I contributed to a study asking a specific question: what cognitive states do students pass through as they learn to solve math problems presented as computer puzzles, and do those states differ between students with and without math anxiety? The longer-term goal was groundwork for neuroadaptive Brain-Computer Interface (BCI) learning environments — systems that adapt their content to a learner's cognitive load. The team recorded EEG from 10 participants (5 with High Math Anxiety, 5 with Low Math Anxiety) as they worked through puzzles of increasing difficulty, then looked for neural signatures of Mental Workload, Math Anxiety, Fatigue, and Attention. The work was published at the 2023 IEEE MetroXRAINE Conference.",
+            overview: "Ten students at the University of Essex solved increasingly difficult puzzles while our team recorded their brain activity. I cleaned the EEG signals, measured power in five frequency bands and trained models to classify mental states. The study was published at IEEE MetroXRAINE in 2023.",
             problem: "Learning isn't something you can read off a single cognitive or affective state, yet many BCIs are trained to recognize just one — and that narrowness leads them astray. Picture a system that bumps up difficulty whenever Mental Workload reads as 'low,' on the assumption the learner is bored. If that 'low' reading is actually frustration or fatigue, the system does exactly the wrong thing. Math anxiety complicates the picture further: it shapes how well many students can learn math at all, so its neural correlates matter for any adaptive system. And underneath all of it, raw EEG is noisy and full of artifacts that have to be cleaned up before any of it means anything.",
             solution: "The research team conducted a comprehensive experiment investigating multiple cognitive states simultaneously during a novel puzzle-solving task. Participants were divided into High Math Anxiety (HMA) and Low Math Anxiety (LMA) groups based on the Math Anxiety Scale. The team recorded EEG from 62 electrodes while participants solved three blocks of 20 puzzles each, with increasing difficulty (Easy: 4-5x5, Medium: 6-7x7, Hard: 9-10x10). I contributed to preprocessing the data using advanced techniques including Independent Component Analysis (ICA) for artifact removal, spectral analysis across five frequency bands (δ: 2-4 Hz, θ: 5-7 Hz, α: 8-12 Hz, β: 14-28 Hz, γ: 30-59 Hz), and band power calculations. Additionally, I developed deep learning models for classifying mental states using the preprocessed EEG data, combining signal processing techniques with neural network architectures to automatically detect and classify different cognitive states. The research identified distinct EEG patterns for each cognitive state of interest.",
             methodology: [
@@ -303,15 +301,15 @@ const projectsData = [
         id: 5,
         title: "KART-ON Kodlama Oyunları: Accessible Programming Education",
         cardTitle: "KART-ON",
-        cardSummary: "Physical programming cards, everyday objects, and a smartphone make learning to code more accessible.",
+        cardSummary: "Children arrange cards in front of a phone camera to program a game. Moving a card changes the game as it runs.",
         description: "KART-ON Coding Games, built at TÜBİTAK/Koç University, lets children program games by arranging physical cards that a camera reads. Built with p5.js and Teachable Machine, it brings early coding within reach without a computer — a smartphone and some everyday objects stand in for the programming blocks.",
         image: "images/karton.png",
         techStack: ["JavaScript", "p5.js", "Teachable Machine", "Computer Vision", "Mobile Development", "Tangible Interfaces"],
         dimensions: ["hci"],
         links: {},
-        date: "Jan - July 2021",
+        date: "Jan–Jul 2021",
         details: {
-            overview: "KART-ON Kodlama Oyunları (KART-ON Coding Games) teaches children to program by building games out of physical cards. A camera reads the cards with computer vision, so there's no need for a computer — a smartphone or tablet is enough. I built the platform during the TUBITAK 2247-C Stajyer Araştırmacı Burs Programı (Research Intern Scholarship Program) at Koç University, supervised by Prof. Dr. Tevfik Metin Sezgin. The aim throughout was early programming education that reaches disadvantaged groups and narrows the opportunity gap, using tools cheap enough that almost any classroom can afford them.",
+            overview: "I built KART-ON at Koç University during the TÜBİTAK 2247-C research internship, supervised by Prof. Dr. Tevfik Metin Sezgin. A child can move a physical card and immediately see what changes in the game. The only device the classroom needs is a phone or tablet.",
             problem: "Teaching programming usually means computers and equipment, and that price tag shuts out disadvantaged groups and schools on tight budgets. Yet picking up coding early is one of the things that helps level the playing field — so the cost barrier hits exactly the students who would benefit most. The budget gap between private and public schools only widens the divide, and the tangible programming interfaces already described in the literature tend to be expensive in their own right.",
             solution: "KART-ON removes the computer from the equation, using a smartphone and everyday objects as the programming blocks. Teachable Machine handles card recognition and p5.js runs the games. A child codes by laying out physical cards; the camera reads them, and a custom compiler interprets the sequence and plays it out. The platform ships with a clone of Google's Dinosaur game and supports a range of programming scenarios. Because it costs so little to run, schools with small budgets can use it too — which is the whole point, closing the gap between the institutions that can afford coding equipment and the ones that can't.",
             methodology: [
@@ -367,7 +365,7 @@ const projectsData = [
         id: 7,
         title: "Health Big Data: Fetal Biosignals Integration Pipeline",
         cardTitle: "Health Big Data",
-        cardSummary: "An integration pipeline connecting fetal biosignals and clinical records through the OMOP data model.",
+        cardSummary: "Our team matched fetal heart rate recordings to clinical records across seven hospital databases.",
         description: "An end-to-end pipeline for biosignal and clinical data from pregnant women and their fetuses, collected across several hospitals in Italy. It profiles, cleans, integrates, and migrates fetal heart rate (FHR), uterine contraction (TOCO), and clinical metadata into a relational SQLite database mapped to the OMOP Common Data Model — with a FastAPI service and a graphical interface on top for clinicians and researchers.",
         image: "images/hbd.png",
         techStack: ["Python", "FastAPI", "SQLite", "Pandas", "SciPy", "OMOP CDM", "Data Integration", "Signal Processing", "Data Cleaning", "API Development", "Web Interface"],
@@ -375,9 +373,9 @@ const projectsData = [
         links: {
             github: "https://github.com/birkancelik18"
         },
-        date: "2024-2025",
+        date: "2024–2025",
         details: {
-            overview: "This project built an end-to-end pipeline for biosignal and clinical data gathered from pregnant women and their fetuses across several Italian hospitals. The data covers fetal heart rate (FHR), uterine contraction (TOCO), and fetal movement perception (FMP) signals, plus the clinical metadata around them. The sources were heterogeneous and messy, so we profiled, cleaned, and integrated them carefully — chasing down missing values, outliers, duplicates, and identifiers that didn't line up. The cleaned data went into a 17GB relational SQLite database whose schema we mapped to the OMOP Common Data Model for interoperability. On top sits a FastAPI REST API for structured access and a graphical interface that lets clinicians and researchers browse patient records, examinations, and processed CTG signals.",
+            overview: "The same patient identifier could refer to different people in different databases. Our team reconciled those identifiers so researchers could trace a fetal heart rate recording back to the right examination. After validation and deduplication, 81,531 of the original 133,919 traces remained.",
             problem: "Pulling healthcare data together from many hospitals is hard: it's heterogeneous, full of gaps, inconsistently identified, and rarely interoperable. The stakes are real — about 15% of pregnancies count as high-risk and call for continuous electronic FHR monitoring during labor — yet most existing CTG datasets come from a single site, leave out the raw signals, or aren't public. On top of that, CTG signals pick up artifacts whenever a sensor shifts or the mother moves, leaving noise, false spikes, and missing values that have to be dealt with before the data can tell you anything.",
             solution: "We built a pipeline that takes those problems on through systematic profiling, cleaning, and harmonization. It profiles each source database to understand its structure and quality; processes the FHR and TOCO signals with interpolation and spike detection; assigns globally unique identifiers to resolve patient and examination IDs that overlap across databases; migrates everything into a standardized SQLite database mapped to the OMOP CDM; exposes the result through a FastAPI REST API; and wraps it all in a graphical interface for clinical exploration and visualization.",
             methodology: [
@@ -434,7 +432,8 @@ const projectsData = [
         id: 8,
         title: "Thought2Text: Brain Computer Interface using P300 Signals to Generate Text",
         cardTitle: "Thought2Text",
-        cardSummary: "A P300 brain-computer interface that turns EEG responses into text for assistive communication.",
+        thumbnail: "images/thought2text_team.png",
+        cardSummary: "Watch a letter flash on a grid. The keyboard uses your brain’s electrical response to work out which letter you picked.",
         description: "A P300-based brain-computer interface (BCI) that lets people type using brain activity alone. Built to help individuals with severe motor disabilities, it reaches 90% accuracy and an 11 bits/min information transfer rate with an 8-channel g.tec EEG device and the classic row-column paradigm.",
         image: "images/thought2text.png",
         techStack: ["Python", "MATLAB", "EEG", "Signal Processing", "Machine Learning", "BCI", "LDA", "XDAWN", "MNE-Python", "Lab Streaming Layer"],
@@ -445,9 +444,9 @@ const projectsData = [
         date: "2024",
         details: {
             teamPhoto: "images/thought2text_team.png",
-            team: "Arda Gürsul (72728) & Birkan Çelik (68813)",
+            team: "Arda Gürsul & Birkan Çelik",
             advisors: "Beren Semiz & Hakan Ürey",
-            overview: "Thought2Text is a BCI that turns P300 brain signals into text, built first and foremost for people with severe motor disabilities — ALS, spinal cord injuries, neuromuscular disorders. It runs on an 8-channel g.tec g.Nautilus Research EEG device, with electrodes placed around the parietal and occipital lobes. Using the row-column paradigm Farwell and Donchin introduced, it reaches 90% accuracy and an 11 bits/min information transfer rate, which works out to one letter every 4.5 seconds — on par with the state of the art.",
+            overview: "Arda Gürsul and I built a keyboard for people who have difficulty using their hands. As rows and columns flash, an EEG headset records a response called the P300. Matching the row and column that prompted that response gives us a letter. In ten runs of ten letters each, the system identified 90% correctly.",
             problem: "Roughly 5.4 million people worldwide live with paralysis, and 72.1% of them are under 65. Stroke is the leading cause at 33.7%, followed by multiple sclerosis, spinal cord injury, and cerebral palsy. When paralysis takes away the ability to communicate, ordinary interfaces — keyboards, touchscreens, even eye-trackers — stop being an option. BCIs are the promising way forward, but in practice they tend to struggle with data quality, signal-to-noise ratio, and holding up reliably in real time.",
             solution: "We built Thought2Text as a P300 speller running on a non-invasive 8-channel g.tec g.Nautilus Research EEG device. The user looks at a 6x6 matrix and focuses on the letter or number they want while rows and columns flash in random order. When the row or column containing that character lights up, the brain produces a P300 — a positive deflection about 300ms after the stimulus — and the system uses that response to work out which character the user meant and display it. Behind the interface sit the full signal processing pipeline, XDAWN spatial filtering, and a Linear Discriminant Analysis (LDA) classifier that together make the detection reliable.",
             methodology: [
@@ -511,7 +510,7 @@ const projectsData = [
         id: 11,
         title: "Socrates AI: Real-Time Clinical Mentorship",
         cardTitle: "Socrates AI",
-        cardSummary: "A clinical mentorship prototype that asks better questions to support a physician’s reasoning.",
+        cardSummary: "A prototype that listens to a simulated consultation and suggests a follow-up question for the resident.",
         description: "Socrates AI, built at the HSIL Hackathon (Harvard Health Systems Innovation Lab), is a clinical mentorship tool that listens in on a consultation and prompts the physician with sharper questions instead of handing over a diagnosis. The hackathon — a two-day event run simultaneously in 30+ countries under the theme 'Building High-Value Health Systems: Leveraging AI' — came to Milan on April 10–11, 2026, at MIND – Milano Innovation District, the first time Italy hosted it.",
         image: "images/socrates_demo.png",
         techStack: ["Healthcare AI", "Clinical Decision Support", "Real-time NLP", "Mentorship Design", "LLM"],
@@ -519,9 +518,9 @@ const projectsData = [
         links: {},
         date: "2026",
         details: {
-            overview: "The HSIL Hackathon, run by Harvard's Health Systems Innovation Lab, is one of the largest healthcare innovation events in the world — held simultaneously across 30+ countries with 500+ teams, and built around going from idea to working prototype in two days. The 2026 theme was 'Building High-Value Health Systems: Leveraging AI'.\n\nThe Milan edition (April 10–11, 2026) was a first for Italy. It ran at MIND – Milano Innovation District (Fondazione Triulza), with interdisciplinary teams pulled from the University of Milan, Politecnico di Milano, and Human Technopole, alongside partners including Federated Innovation @MIND and the Italian Society for AI in Medicine.\n\nIt was a genuinely inspiring room — engineers, clinicians, designers, and entrepreneurs all circling one urgent question: how can AI improve patient care, efficiency, and the sustainability of the system without hollowing out the people at its center?\n\nThat question is what led us to Socrates AI. AI is going to end up in clinicians' daily workflows no matter what, and the risk we kept coming back to is what that does to training — whether we end up with physicians who lean on AI so heavily they never build the instincts that come from working cases themselves. University hospitals, where the next generation of doctors is formed, are where this hits first and hardest, and they're exactly where AI integration most needs to be done right. Socrates AI is designed for them: a training tool that embeds mentorship directly into the residency experience.",
-            problem: "AI is going to land in clinicians' daily workflows whether we plan for it or not, and that brings a problem that's easy to miss. Lean on it too hard and you can end up training physicians who struggle with even routine diagnoses, because the skill was never theirs to begin with. Diagnosis is learned actively — through practice, repetition, and the hard work of thinking a case through. If AI quietly removes those reps, especially for residents, the underlying skill never forms. The long-term risk is a generation of doctors who look capable on paper but haven't earned the depth that experience builds.",
-            solution: "Socrates AI doesn't try to replace the clinician — it trains one. Built for university hospitals, where residents are formed, it listens to the conversation between patient and physician during a consultation and, rather than offering a diagnosis, suggests sharper questions to ask. Those prompts nudge the resident to think more broadly and surface angles they might have missed — the kind of question an experienced consultant would raise in a later review, except now it arrives in the moment. Dropped into a residency program, Socrates puts expert-level guidance inside every consultation, turning everyday clinical work into continuous mentorship.",
+            overview: "At the HSIL Hackathon in Milan in April 2026, our team asked how an AI assistant could help a resident practice clinical reasoning. We tried a simple constraint. The assistant could ask a question but had to leave the diagnosis to the resident.",
+            problem: "If a training tool supplies a diagnosis immediately, the resident loses a chance to decide what to ask next. We wanted to preserve that decision during practice.",
+            solution: "We prototyped a tool that follows the conversation, spots topics the resident has yet to explore and prompts them with a question. A simulation mode lets residents practice the exchange with a virtual patient.",
             methodology: [
                 "Pinned down the core tension at the hackathon: most healthcare AI optimizes for how fast it produces an answer, not for the quality of the clinician's own reasoning.",
                 "Settled on a Socratic interaction model — the system guides thinking through pointed questions instead of handing over a diagnosis.",
@@ -533,12 +532,8 @@ const projectsData = [
                 "Pitched the concept to the HSIL panel, showing it addresses a real long-term risk in how medicine is taught under AI."
             ],
             results: [
-                "A human-centered AI framework that sharpens clinical judgment instead of going around it.",
-                "Real-time mentorship at scale — expert-level guidance for every resident in every consultation at a university hospital.",
-                "An adaptive learning loop that tunes the difficulty of its prompts to the clinician's current skill.",
-                "A clear principle for adopting AI responsibly in healthcare: it should enhance us, not replace us.",
-                "A template for bringing AI into other high-stakes fields where professional skill still has to be built, not bypassed.",
-                "A reminder that although this tension will show up wherever AI lands, healthcare is where it starts — and how we handle it here will set the precedent everywhere else."
+                "We presented the prototype and its consultation and simulation modes to the HSIL panel in Milan.",
+                "Whether the prompts improve residents’ clinical reasoning remains an open question."
             ],
             subpages: [
                 {
@@ -581,7 +576,7 @@ const projectsData = [
         id: 9,
         title: "ATLAS: Your Intelligent Travel Assistant",
         cardTitle: "ATLAS",
-        cardSummary: "A conversational travel assistant for personalized flight search, route tracking, and notifications.",
+        cardSummary: "Save a route and ATLAS keeps checking flights. It sends an alert when the fare drops.",
         description: "A mobile travel assistant that personalizes flight recommendations from real-time flight data. Built with Flutter, Python FastAPI, and Firebase, with an LLM agent powered by OpenAI GPT-4 Turbo. It does personalized flight search, route tracking, push notifications, and a conversational interface you can just talk to.",
         image: "images/atlas.png",
         techStack: ["Flutter", "Python", "FastAPI", "Firebase", "LangChain", "OpenAI GPT-4", "Kiwi Tequila API", "Dart", "Cloud Functions"],
@@ -592,7 +587,7 @@ const projectsData = [
         date: "Spring 2024",
         details: {
             teamPhoto: "images/atlas_2.png",
-            overview: "ATLAS is a mobile travel assistant that takes the grind out of planning a trip: it learns what you care about and suggests flights in real time. Flight data comes from the Kiwi Tequila API, and personalization algorithms filter it against a traveler persona — business, budget-conscious, eco-friendly, family, and so on. The point of difference is that the assistant keeps working in the background once it knows your preferences, pinging you when a flight you'd actually want turns up. We built it as a team at Koç University.",
+            overview: "Our team at Koç University built ATLAS for a familiar part of planning a trip. You find a flight, decide to wait, then repeat the same search every few days. ATLAS saves the route, checks other dates and sends an alert when the fare drops.",
             problem: "Planning travel is slow and overwhelming, mostly because of information overload. Ordinary flight sites make you filter through endless options by hand, and most of them forget those filters the next time you search, so you start over again and again. There's little real personalization in the recommendations, and keeping an eye on price changes is left entirely to you.",
             solution: "ATLAS answers all of that with an assistant that works in the background. At signup it builds a persona using session-based recommendation, then filters every later result against it automatically. It tracks specific flights and routes and pushes a notification when a price drops or a better deal appears. And the built-in LLM agent lets you search and track flights through plain conversation — much like talking to someone at a travel agency.",
             methodology: [
@@ -645,7 +640,8 @@ const projectsData = [
         id: 12,
         title: "Adaptive Prevention of Computer Vision Syndrome with Edge-Based Camera-Only Smart Glasses",
         cardTitle: "Vision Care Glasses",
-        cardSummary: "Camera-only smart glasses that recognize screen use on-device and prompt regular visual breaks.",
+        featured: 1,
+        cardSummary: "We built glasses that buzz after 20 minutes of screen use. Look away for 20 seconds and the timer resets.",
         description: "Camera-only smart glasses that fight Computer Vision Syndrome (CVS) by enforcing the 20-20-20 rule on their own. A front-facing micro-camera feeds an on-device edge AI model (MobileNetV1) that tells active screen use apart from ordinary near-work in real time, and once you've looked at a screen for 20 unbroken minutes, a soft haptic buzz reminds you to look away. Everything runs on an ESP32 microcontroller — no cloud, so privacy and battery both stay intact.",
         image: "images/smart_glass_image_cvs.jpg",
         techStack: ["MobileNetV1", "Edge Impulse", "TensorFlow", "Computer Vision", "Edge AI", "ESP32 / ESP-EYE", "int8 Quantization", "Haptic Feedback", "SolidWorks", "3D Printing"],
@@ -654,13 +650,13 @@ const projectsData = [
             github: "https://github.com/birkancelik18",
             pdf: "docs/reports/Adaptive%20Prevention%20of%20Computer%20Vision%20Syndrome%20with%20Edge-Based%20Camera-Only%20Smart%20Glasses.pdf"
         },
-        date: "2025 - 2026",
+        date: "2025–2026",
         details: {
             teamPhoto: "images/group_photo_cvs_helper.jpg",
             team: "Andrea Florian, Birkan Çelik, Edoardo Meschi, Matteo Maiani & Mattia Rocco",
-            overview: "Developed at Politecnico di Milano, this is a camera-only pair of smart glasses built to mitigate Computer Vision Syndrome (CVS) — the strain that comes from long stretches of near-vision screen use — without any help from the wearer. It's not a static timer. A front-facing micro-camera and an edge processor running a local AI model read the wearer's first-person view in real time, telling active, light-emitting screen use apart from ordinary near-work, and deliver a discreet haptic buzz once screen time crosses an unbroken threshold. Because all the vision runs on-device, the wearer's privacy is never at risk, and the design sidesteps the latency, battery drain, and bulky multi-sensor rigs that weigh down other wearables. The takeaway is that you can put a genuinely demanding vision task directly on a wearable edge device — a private, low-power approach to CVS that would scale across all kinds of screens.",
-            problem: "As screens have become inescapable, Computer Vision Syndrome (CVS) has risen with them — recent meta-analyses put the pooled global prevalence at 66% among device users, climbing as high as 94.5% in university cohorts. Long, unbroken near-vision work suppresses the blink reflex and brings on visual exhaustion, tension headaches, dry eyes, and worse sleep. The clinically endorsed 20-20-20 rule — every 20 minutes, look at something 20 feet away for 20 seconds — is a proven counter, but actually sticking to it is the hard part. The existing fixes each fall down somewhere: software timers are blind to context and interrupt you mid-focus until you start ignoring them; external webcams are tied to one spot and raise privacy worries; multi-sensor wearables (RGB + IMU + LiDAR) are bulky, run hot, and drain fast; and egocentric-vision systems that stream video to the cloud throw away privacy and flatten the battery in minutes.",
-            solution: "The glasses rely on nothing but the feed from an embedded forward-facing micro-camera, and they run every bit of inference locally on an ESP32 microcontroller. A lightweight MobileNetV1 classifier samples the wearer's field of view at 1 FPS and returns the probability that an active, light-emitting screen is in view. A rolling timer adds up continuous screen time, and once it hits an unbroken 20 minutes, the microprocessor fires a haptic motor — a discreet buzz, no flashing alerts or sounds — to prompt the wearer to look away. It then counts down a 20-second break, and it's adaptive: any natural pause of 20 or more screen-free seconds resets the main timer, so it never nags you when you've already rested your eyes. To keep the model honest in the real world, confounders like bright windows and reflective surfaces were folded into the screen-absent class, widening the classifier's decision boundary.",
+            overview: "At Politecnico di Milano, our team fitted a camera and vibration motor to a 3D-printed frame. The camera checks for a screen once a second. The model runs on the glasses, so the images stay on the device. On 156 held-out images, the model reached 94.87% accuracy.",
+            problem: "A timer keeps counting while you’re away from your desk. We wanted a reminder that could tell when someone had already taken a break.",
+            solution: "A small MobileNetV1 model on an ESP32 checks each frame for a screen. After 20 minutes of continuous detection, a vibration prompts the wearer to look away. A screen-free interval of 20 seconds resets the timer. The prototype measures whether a screen is in view. Its effect on eye health still needs to be tested.",
             methodology: [
                 "Custom egocentric dataset: Built a purpose-made dataset of about 982 annotated frames of first-person, head-mounted footage, specifically to close the gap between public third-person datasets and what the glasses actually see — their field of view, lens distortion, and screen glare. Two binary classes: screen-active (looking at a screen) and screen-absent (looking away). The training set held 686 images (370 screen-active, 316 screen-absent).",
                 "Dataset diversity and confounders: Captured a range of screen types (monitors, laptops, smartphones), lighting (daylight, fluorescent, low-light), and the viewing distances and head tilts typical of CVS posture. Bright windows, glossy reflective surfaces, and external TVs and projectors went in deliberately as negatives, so the model learns what actually makes a screen emissive instead of jumping at anything bright.",
@@ -712,18 +708,20 @@ const projectsData = [
         id: 13,
         title: "Addiction Kitchen: A Serious Game About Addictive Design",
         cardTitle: "Addiction Kitchen",
-        cardSummary: "A browser game where you cook the most addictive app you can, then taste it yourself.",
+        featured: 2,
+        cardSummary: "A browser game where you cook up an addictive app, then spend a minute trying it yourself.",
         description: "A serious game about the design tricks that keep people in apps and games. You build a hook loop from ten real mechanics for a demanding boss, watch what it does to a tester's day, play your own creation for a minute, and then learn to spot the same tricks on your own phone.",
         image: "images/addiction-kitchen/kitchen.png",
         techStack: ["Serious Games", "Persuasive Design", "Dark Patterns", "JavaScript", "HTML / CSS", "Digital Well-being"],
         dimensions: ["hci"],
         links: {
             live: "https://birkancelik18.github.io/addiction-kitchen/",
+            liveLabel: "Play the game",
             github: "https://github.com/birkancelik18/addiction-kitchen"
         },
         date: "2026",
         details: {
-            overview: "Addiction Kitchen grew out of a literature review on addictive design for the E-health Methods and Applications course at Politecnico di Milano. Instead of warning players about manipulative design, it puts them in the designer's chair: the boss of DopaMine Studios wants a Hook-Score of E, and the player gets there by combining notifications, streaks, likes, mystery boxes, near misses, endless play and paid shortcuts. The game then turns around. The player tastes their own recipe, reads a nutrition-style label of what it would do to a tester, sees which tricks the kitchen used on them, and practises spotting the tricks in made-up apps. Every claim in the game was checked against peer-reviewed research, and the articles below explain what held up, what is extrapolated and what remains untested.",
+            overview: "I made Addiction Kitchen for the E-health Methods and Applications course at Politecnico di Milano. You play a designer trying to keep people in an app. Mix streaks, likes and mystery boxes, watch what happens to a simulated tester’s day, then try the result yourself. The last round asks you to spot those same tricks in other apps.",
             problem: "Gaming disorder is rare, but the design techniques that stretch play and spending are common and well documented. Knowing that such techniques exist does not protect people from them, and most awareness material either blames the player or lists tricks without letting anyone feel them work.",
             solution: "A short browser game built on the inoculation idea: play the manipulator, then get feedback. One trick changes exactly one thing in a phone preview, so cause and effect stay visible. Testers push back when a recipe is too pushy or too expensive, a five-colour label summarises the result, and the session ends with recognition practice and one concrete action.",
             methodology: [

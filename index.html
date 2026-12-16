@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="home-view" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0F0E0D">
-    <meta name="description" content="Birkan Celik - Computer Engineering Master's student at Politecnico di Milano. Showcasing projects, research, and experience in human-computer interaction, AI products, and biomedical signals.">
+    <meta name="theme-color" content="#F8F7F4">
+    <meta name="description" content="Birkan Celik, master’s student at Politecnico di Milano. Projects in human-computer interaction, from brain-controlled typing to wearable screen detection.">
     <meta property="og:title" content="Birkan Celik - Computer Engineering Master's Student">
-    <meta property="og:description" content="Computer Engineering Master's student at Politecnico di Milano. Exploring HCI, Biomedical Signals, and AI.">
+    <meta property="og:description" content="My research and prototypes, including a wearable screen detector, a keyboard controlled by brain signals and a game about addictive design.">
     <meta property="og:type" content="website">
     <title>Birkan Celik — Engineering, Research &amp; AI</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script>
         (() => {
-            let theme = 'dark';
+            let theme = 'light';
             try {
                 const saved = window.localStorage.getItem('portfolio-theme');
                 if (saved === 'light' || saved === 'dark') theme = saved;
@@ -23,9 +23,6 @@
         })();
     </script>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/birkan_furhat_selfie.jpg">
 </head>
 <body>
@@ -33,19 +30,23 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#about" class="nav-logo">Birkan Celik</a>
+            <a href="#about" class="nav-logo" aria-label="Birkan Celik, home">
+                <svg viewBox="0 0 74 46" width="62" height="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path stroke-width="3.6" d="M19 11 8 38M4 20C14 6 36 0 37 8c1 5-12 12-20 15 13-4 23-5 19 3C32 34 8 43 4 38c-2-3 6-7 12-9M62 15c10-15-6-12-17 1-15 19-4 29 24 6"/>
+                    <path stroke-width="2.1" d="M20 42Q37 36 64 34"/>
+                </svg>
+            </a>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#dimensions" class="nav-link">Focus Areas</a></li>
+                <li><a href="#dimensions" class="nav-link">Focus areas</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch to dark theme">
                     <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
                     <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M20.4 13.2A8.5 8.5 0 0 1 10.8 3.6a8.5 8.5 0 1 0 9.6 9.6Z"/></svg>
-                    <span data-theme-label>Light</span>
                 </button>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
                     <span></span>
@@ -64,89 +65,42 @@
                 <!-- Content will be dynamically generated from data.js -->
             </div>
         </div>
-        <nav class="section-wayfinding" aria-label="About section navigation">
-            <a href="#projects" class="section-step section-step-next" data-scroll-target aria-label="Next section: Projects">
-                <span class="section-step-text"><span class="section-step-label">Next</span><span class="section-step-name">Projects</span></span>
-                <span class="section-step-arrow" aria-hidden="true">↓</span>
-            </a>
-        </nav>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="section projects-section">
+    <section id="projects" class="section projects-section" aria-labelledby="projectsHeading">
         <div class="container">
             <div class="projects-intro">
-                <div>
-                    <span class="section-eyebrow">01 / Portfolio</span>
-                    <h2 class="section-title" id="projectsHeading">Selected projects.</h2>
-                </div>
-                <p class="section-subtitle">Applied AI, human-computer interaction, and biomedical research.</p>
-            </div>
-            <div class="project-gallery-toolbar">
+                <h2 class="section-title" id="projectsHeading">Selected work</h2>
                 <div class="filter-buttons" id="filterButtons" role="group" aria-label="Filter projects">
                     <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-                    <button class="filter-btn" data-filter="biomedical" aria-pressed="false">Healthcare &amp; AI</button>
+                    <button class="filter-btn" data-filter="biomedical" aria-pressed="false">Health &amp; AI</button>
                     <button class="filter-btn" data-filter="hci" aria-pressed="false">HCI</button>
-                    <button class="filter-btn" data-filter="startup" aria-pressed="false">Products &amp; Prototypes</button>
-                </div>
-                <div class="project-gallery-controls">
-                    <span class="project-position" id="projectPosition">01 / 09</span>
-                    <button type="button" class="gallery-arrow" id="projectsPrev" aria-label="Previous project" aria-controls="projectsGrid" disabled>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-                    </button>
-                    <button type="button" class="gallery-arrow" id="projectsNext" aria-label="Next project" aria-controls="projectsGrid">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-                    </button>
+                    <button class="filter-btn" data-filter="startup" aria-pressed="false">Products</button>
                 </div>
             </div>
-            <p class="visually-hidden" id="projectGalleryHelp">Swipe or scroll to explore projects. When the gallery is focused, use the arrow keys, Home, or End.</p>
-            <div class="projects-grid" id="projectsGrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Project gallery" aria-describedby="projectGalleryHelp">
-                <!-- Project slides are generated from data.js -->
-            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
             <p class="visually-hidden" id="projectFilterStatus" role="status" aria-live="polite"></p>
         </div>
-        <nav class="section-wayfinding" aria-label="Projects section navigation">
-            <a href="#about" class="section-step section-step-previous" data-scroll-target aria-label="Previous section: About">
-                <span class="section-step-arrow" aria-hidden="true">↑</span>
-                <span class="section-step-text"><span class="section-step-label">Previous</span><span class="section-step-name">About</span></span>
-            </a>
-            <a href="#dimensions" class="section-step section-step-next" data-scroll-target aria-label="Next section: Focus areas">
-                <span class="section-step-text"><span class="section-step-label">Next</span><span class="section-step-name">Focus areas</span></span>
-                <span class="section-step-arrow" aria-hidden="true">↓</span>
-            </a>
-        </nav>
     </section>
 
     <!-- Dimensions Section -->
     <section id="dimensions" class="section dimensions-section" aria-labelledby="focusHeading">
         <div class="container">
-            <div class="section-heading">
-                <div><span class="section-eyebrow">02 / Areas of practice</span><h2 class="section-title" id="focusHeading">Areas of focus.</h2></div>
-                <p class="section-subtitle">Three connected perspectives on people, technology, and the problems between them.</p>
-            </div>
+            <h2 class="section-title" id="focusHeading">Focus areas</h2>
             <div class="dimensions-grid" id="dimensionsGrid">
                 <!-- Content will be dynamically generated from data.js -->
             </div>
         </div>
-        <nav class="section-wayfinding" aria-label="Focus areas section navigation">
-            <a href="#projects" class="section-step section-step-previous" data-scroll-target aria-label="Previous section: Projects">
-                <span class="section-step-arrow" aria-hidden="true">↑</span>
-                <span class="section-step-text"><span class="section-step-label">Previous</span><span class="section-step-name">Projects</span></span>
-            </a>
-            <a href="#experience" class="section-step section-step-next" data-scroll-target aria-label="Next section: Experience">
-                <span class="section-step-text"><span class="section-step-label">Next</span><span class="section-step-name">Experience</span></span>
-                <span class="section-step-arrow" aria-hidden="true">↓</span>
-            </a>
-        </nav>
     </section>
 
     <!-- Dimension/Project Page Container -->
     <div id="pageContainer" class="page-container hidden">
-        <button class="back-button" id="backButton" aria-label="Back to main page">
+        <button class="back-button" id="backButton">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
-            Back
+            <span>Back to portfolio</span>
         </button>
         <div class="page-content" id="pageContent">
             <!-- Content will be dynamically generated -->
@@ -156,43 +110,21 @@
     <!-- Experience/Timeline Section -->
     <section id="experience" class="section experience-section" aria-labelledby="experienceHeading">
         <div class="container">
-            <div class="section-heading">
-                <div><span class="section-eyebrow">03 / Background</span><h2 class="section-title" id="experienceHeading">Experience.</h2></div>
-                <p class="section-subtitle">A background in applied AI, research, and engineering.</p>
-            </div>
+            <h2 class="section-title" id="experienceHeading">Experience</h2>
             <div class="timeline" id="timeline">
                 <!-- Content will be dynamically generated from data.js -->
             </div>
         </div>
-        <nav class="section-wayfinding" aria-label="Experience section navigation">
-            <a href="#dimensions" class="section-step section-step-previous" data-scroll-target aria-label="Previous section: Focus areas">
-                <span class="section-step-arrow" aria-hidden="true">↑</span>
-                <span class="section-step-text"><span class="section-step-label">Previous</span><span class="section-step-name">Focus areas</span></span>
-            </a>
-            <a href="#contact" class="section-step section-step-next" data-scroll-target aria-label="Next section: Contact">
-                <span class="section-step-text"><span class="section-step-label">Next</span><span class="section-step-name">Contact</span></span>
-                <span class="section-step-arrow" aria-hidden="true">↓</span>
-            </a>
-        </nav>
     </section>
 
     <!-- Contact Section -->
     <section id="contact" class="section contact-section" aria-labelledby="contactHeading">
         <div class="container">
-            <div class="section-heading">
-                <div><span class="section-eyebrow">04 / Contact</span><h2 class="section-title" id="contactHeading">Let’s talk.</h2></div>
-                <p class="section-subtitle">For research collaborations, thoughtful products, and interesting problems.</p>
-            </div>
+            <h2 class="section-title" id="contactHeading">Contact</h2>
             <div class="contact-content" id="contactContent">
                 <!-- Content will be dynamically generated from data.js -->
             </div>
         </div>
-        <nav class="section-wayfinding" aria-label="Contact section navigation">
-            <a href="#experience" class="section-step section-step-previous" data-scroll-target aria-label="Previous section: Experience">
-                <span class="section-step-arrow" aria-hidden="true">↑</span>
-                <span class="section-step-text"><span class="section-step-label">Previous</span><span class="section-step-name">Experience</span></span>
-            </a>
-        </nav>
     </section>
     </main>
 
