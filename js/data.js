@@ -11,7 +11,7 @@
 const aboutData = {
     name: "Birkan Celik",
     bio: "I’m a master’s student in Computer Science and Engineering at Politecnico di Milano.",
-    interests: "I’ve helped build a keyboard that reads brain signals and smart glasses that remind you to take a screen break.",
+    interests: "My research focuses on human–computer interaction and biomedical signal processing.",
     profileImage: "images/birkan_furhat_selfie.jpg",
 };
 
