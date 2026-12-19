@@ -139,15 +139,7 @@ function renderAbout() {
             </div>
         </div>
         <figure class="about-image-container">
-            <img src="${aboutData.profileImage}" alt="Birkan with Furhat, a social robot" class="about-image" width="512" height="512" fetchpriority="high">
-            <figcaption class="portrait-note" aria-hidden="true">
-                <svg viewBox="0 0 128 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                    <g stroke-width="2.5" transform="rotate(-8 44 24)">
-                        <path d="M17 7 9 30M10 10Q18 7 29 7M10 20l13-3M28 17c-8 22 4 9 9 0-5 15-1 13 4 8M44 17l-2 12q5-14 11-12M55 29l8-24-6 19c13-16 5 5 10 5M80 20c-5-8-15 9-9 9 3 0 7-6 9-11-3 13-1 13 5 7M94 9c-10 26-4 23 3 17M84 18l16-3"/>
-                    </g>
-                    <path stroke-width="2" d="M57 42c8 27 35 33 65 21m-13-5 14 4-10 11"/>
-                </svg>
-            </figcaption>
+            <img src="${aboutData.profileImage}" alt="Birkan beside a social robot" class="about-image" width="512" height="512" fetchpriority="high">
         </figure>
     `;
 }

@@ -347,18 +347,8 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
     transform: rotate(3deg);
 }
 .about-image { display: block; width: 100%; height: auto; }
-.portrait-note {
-    position: absolute;
-    top: 16%;
-    width: 41%;
-    right: 101%;
-    transform: rotate(-6deg);
-    color: var(--ink-note);
-}
-.portrait-note svg { display: block; }
 @media (max-width: 760px) {
     .about-content { grid-template-columns: 1fr 30%; gap: 6%; }
-    .portrait-note { display: none; }
     .about-name { font-size: 8.5vw; }
 }
 @media (max-width: 620px) {
